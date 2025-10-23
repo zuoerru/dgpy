@@ -1,0 +1,85 @@
+{% extends 'common/base.html' %}
+
+{% block title %}CISA 数据 - 网络安全数据平台{% endblock %}
+
+{% block content %}
+<div class="card mb-4 border-0">
+    <div class="card-body bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-100">
+        <h2 class="card-title text-blue-800">CISA 数据概览</h2>
+        <p class="card-text text-blue-700">实时监控和分析CISA发布的网络安全公告、警报和建议。</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">最近安全公告</h5>
+                <div class="list-group">
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">CISA-2023-A001</h6>
+                            <small class="text-muted">2023-05-15</small>
+                        </div>
+                        <p class="mb-1">关键系统漏洞公告</p>
+                        <span class="badge bg-blue-100 text-blue-800">优先级：高</span>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">CISA-2023-A002</h6>
+                            <small class="text-muted">2023-05-10</small>
+                        </div>
+                        <p class="mb-1">新型勒索软件警告</p>
+                        <span class="badge bg-blue-100 text-blue-800">优先级：中</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">数据统计</h5>
+                <canvas id="cisaChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">CISA 数据采集配置</h5>
+        <p>此页面将用于配置CISA数据源的采集参数和调度规则。</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // 示例图表 - 实际使用时可以替换为真实数据
+    document.addEventListener('DOMContentLoaded', function() {
+        const ctx = document.getElementById('cisaChart').getContext('2d');
+        const chart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['1月', '2月', '3月', '4月', '5月'],
+                datasets: [{
+                    label: '安全公告数量',
+                    data: [12, 19, 8, 15, 22],
+                    borderColor: '#0d6efd',
+                    backgroundColor: 'rgba(13, 110, 253, 0.1)',
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

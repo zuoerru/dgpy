@@ -1,0 +1,97 @@
+{% extends 'common/base.html' %}
+
+{% block title %}NVD 数据平台 - 网络安全数据平台{% endblock %}
+
+{% block content %}
+<div class="card mb-4 border-0">
+    <div class="card-body bg-gradient-to-r from-red-50 to-pink-50 border border-red-100">
+        <h2 class="card-title text-red-800">NVD 数据概览</h2>
+        <p class="card-text text-red-700">美国国家漏洞数据库(NVD)信息查询与分析平台。</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">热门漏洞</h5>
+                <div class="list-group">
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">CVE-2023-12345</h6>
+                            <span class="badge bg-blue-100 text-blue-800">CWE-787</span>
+                        </div>
+                        <p class="mb-1">缓冲区溢出漏洞</p>
+                        <span class="badge bg-red-100 text-red-800">CVSS: 9.8</span>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">CVE-2023-12346</h6>
+                            <span class="badge bg-blue-100 text-blue-800">CWE-89</span>
+                        </div>
+                        <p class="mb-1">SQL注入漏洞</p>
+                        <span class="badge bg-red-100 text-red-800">CVSS: 9.3</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">CVSS评分分布</h5>
+                <canvas id="nvdChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">NVD 数据采集配置</h5>
+        <p>此页面将用于配置NVD数据源的API访问参数和数据同步规则。</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // 示例图表 - 实际使用时可以替换为真实数据
+    document.addEventListener('DOMContentLoaded', function() {
+        const ctx = document.getElementById('nvdChart').getContext('2d');
+        const chart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['0-2', '2-4', '4-6', '6-8', '8-10'],
+                datasets: [{
+                    label: '漏洞数量',
+                    data: [5, 15, 30, 45, 25],
+                    backgroundColor: [
+                        'rgba(209, 213, 219, 0.7)',
+                        'rgba(156, 163, 175, 0.7)',
+                        'rgba(252, 211, 77, 0.7)',
+                        'rgba(245, 158, 11, 0.7)',
+                        'rgba(239, 68, 68, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgba(209, 213, 219, 1)',
+                        'rgba(156, 163, 175, 1)',
+                        'rgba(252, 211, 77, 1)',
+                        'rgba(245, 158, 11, 1)',
+                        'rgba(239, 68, 68, 1)'
+                    ],
+                    borderWidth: 1,
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

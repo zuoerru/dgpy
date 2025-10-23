@@ -1,0 +1,89 @@
+{% extends 'common/base.html' %}
+
+{% block title %}CVE 漏洞数据 - 网络安全数据平台{% endblock %}
+
+{% block content %}
+<div class="card mb-4 border-0">
+    <div class="card-body bg-gradient-to-r from-green-50 to-teal-50 border border-green-100">
+        <h2 class="card-title text-green-800">CVE 漏洞概览</h2>
+        <p class="card-text text-green-700">监控和管理通用漏洞披露(CVE)数据库中的漏洞信息。</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">最新漏洞</h5>
+                <div class="list-group">
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">CVE-2023-45678</h6>
+                            <span class="badge bg-red-100 text-red-800">严重</span>
+                        </div>
+                        <p class="mb-1">远程代码执行漏洞</p>
+                        <small class="text-muted">发布日期：2023-05-14</small>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">CVE-2023-45679</h6>
+                            <span class="badge bg-orange-100 text-orange-800">高危</span>
+                        </div>
+                        <p class="mb-1">权限提升漏洞</p>
+                        <small class="text-muted">发布日期：2023-05-12</small>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">漏洞严重性分布</h5>
+                <canvas id="cveChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">CVE 数据采集配置</h5>
+        <p>此页面将用于配置CVE数据源的采集参数和过滤条件。</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // 示例图表 - 实际使用时可以替换为真实数据
+    document.addEventListener('DOMContentLoaded', function() {
+        const ctx = document.getElementById('cveChart').getContext('2d');
+        const chart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['严重', '高危', '中危', '低危'],
+                datasets: [{
+                    data: [15, 35, 40, 10],
+                    backgroundColor: [
+                        '#f8d7da',
+                        '#ffedd5',
+                        '#fff3cd',
+                        '#d4edda'
+                    ],
+                    borderColor: [
+                        '#dc3545',
+                        '#fd7e14',
+                        '#ffc107',
+                        '#28a745'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+    });
+</script>
+{% endblock %}
