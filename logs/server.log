@@ -1,2 +1,16 @@
 Watching for file changes with StatReloader
-Error: That port is already in use.
+[23/Oct/2025 19:50:52] "GET /cisa/ HTTP/1.1" 200 18630
+[23/Oct/2025 19:50:52] "GET /cve/ HTTP/1.1" 200 19182
+[23/Oct/2025 19:50:52] "GET /nvd/ HTTP/1.1" 200 20156
+[23/Oct/2025 19:50:52] "GET /cisa/ HTTP/1.1" 200 18630
+[23/Oct/2025 19:50:52] "GET /cve/ HTTP/1.1" 200 19182
+[23/Oct/2025 19:50:52] "GET /nvd/ HTTP/1.1" 200 20156
+[23/Oct/2025 19:51:20] "GET /home/ HTTP/1.1" 200 18454
+[23/Oct/2025 19:51:25] "GET /cisa/ HTTP/1.1" 200 18630
+[23/Oct/2025 19:51:30] "GET /cve/ HTTP/1.1" 200 19182
+[23/Oct/2025 19:51:34] "GET /nvd/ HTTP/1.1" 200 20156
+[23/Oct/2025 19:51:38] "GET /home/ HTTP/1.1" 200 18454
+[23/Oct/2025 19:51:48] "GET /cisa/ HTTP/1.1" 200 18630
+[23/Oct/2025 19:51:53] "GET /cve/ HTTP/1.1" 200 19182
+[23/Oct/2025 19:51:56] "GET /nvd/ HTTP/1.1" 200 20156
+[23/Oct/2025 19:52:00] "GET /cisa/ HTTP/1.1" 200 18630

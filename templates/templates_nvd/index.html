@@ -3,53 +3,151 @@
 {% block title %}NVD 数据平台 - 网络安全数据平台{% endblock %}
 
 {% block content %}
-<div class="card mb-4 border-0">
-    <div class="card-body bg-gradient-to-r from-red-50 to-pink-50 border border-red-100">
-        <h2 class="card-title text-red-800">NVD 数据概览</h2>
-        <p class="card-text text-red-700">美国国家漏洞数据库(NVD)信息查询与分析平台。</p>
-    </div>
-</div>
 
-<div class="row">
+<div class="row gap-6">
     <div class="col-md-6">
-        <div class="card mb-4">
+        <div class="card h-full border border-red-50 hover:border-red-200 transition-all">
+            <div class="card-header bg-red-50 border-0">
+                <h5 class="card-title text-red-800 mb-0">热门漏洞</h5>
+            </div>
             <div class="card-body">
-                <h5 class="card-title">热门漏洞</h5>
                 <div class="list-group">
-                    <a href="#" class="list-group-item list-group-item-action">
-                        <div class="d-flex w-100 justify-content-between">
-                            <h6 class="mb-1">CVE-2023-12345</h6>
+                    <a href="#" class="list-group-item list-group-item-action border-l-4 border-l-red-500">
+                        <div class="d-flex w-100 justify-content-between items-center">
+                            <h6 class="mb-1 font-bold text-red-900">CVE-2023-12345</h6>
+                            <span class="badge bg-red-100 text-red-800">CVSS: 9.8</span>
+                        </div>
+                        <p class="mb-2 text-gray-700">缓冲区溢出漏洞</p>
+                        <div class="flex flex-wrap gap-2 text-sm">
                             <span class="badge bg-blue-100 text-blue-800">CWE-787</span>
+                            <span class="text-gray-500">影响系统：Windows Server</span>
                         </div>
-                        <p class="mb-1">缓冲区溢出漏洞</p>
-                        <span class="badge bg-red-100 text-red-800">CVSS: 9.8</span>
                     </a>
-                    <a href="#" class="list-group-item list-group-item-action">
-                        <div class="d-flex w-100 justify-content-between">
-                            <h6 class="mb-1">CVE-2023-12346</h6>
+                    <a href="#" class="list-group-item list-group-item-action border-l-4 border-l-red-500 mt-3">
+                        <div class="d-flex w-100 justify-content-between items-center">
+                            <h6 class="mb-1 font-bold text-red-900">CVE-2023-12346</h6>
+                            <span class="badge bg-red-100 text-red-800">CVSS: 9.3</span>
+                        </div>
+                        <p class="mb-2 text-gray-700">SQL注入漏洞</p>
+                        <div class="flex flex-wrap gap-2 text-sm">
                             <span class="badge bg-blue-100 text-blue-800">CWE-89</span>
+                            <span class="text-gray-500">影响系统：Web应用</span>
                         </div>
-                        <p class="mb-1">SQL注入漏洞</p>
-                        <span class="badge bg-red-100 text-red-800">CVSS: 9.3</span>
                     </a>
+                    <a href="#" class="list-group-item list-group-item-action border-l-4 border-l-red-400 mt-3">
+                        <div class="d-flex w-100 justify-content-between items-center">
+                            <h6 class="mb-1 font-bold text-red-900">CVE-2023-12347</h6>
+                            <span class="badge bg-red-100 text-red-800">CVSS: 8.7</span>
+                        </div>
+                        <p class="mb-2 text-gray-700">权限绕过漏洞</p>
+                        <div class="flex flex-wrap gap-2 text-sm">
+                            <span class="badge bg-blue-100 text-blue-800">CWE-287</span>
+                            <span class="text-gray-500">影响系统：Linux内核</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="card-footer bg-gray-50 border-0 p-3 text-center">
+                <a href="#" class="text-red-600 hover:text-red-800 text-sm font-medium">查看全部漏洞</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-full border border-red-50 hover:border-red-200 transition-all">
+            <div class="card-header bg-red-50 border-0">
+                <h5 class="card-title text-red-800 mb-0">CVSS评分分布</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="nvdChart" width="400" height="250"></canvas>
+            </div>
+            <div class="card-footer bg-gray-50 border-0 p-3">
+                <div class="flex justify-between items-center text-sm text-gray-600">
+                    <span>数据更新时间</span>
+                    <span class="text-red-600 font-medium">2023-05-15</span>
                 </div>
             </div>
         </div>
     </div>
-    <div class="col-md-6">
-        <div class="card mb-4">
+</div>
+
+<div class="row gap-6 mt-6">
+    <div class="col-lg-8">
+        <div class="card border border-red-50 hover:border-red-200 transition-all">
+            <div class="card-header bg-red-50 border-0">
+                <h5 class="card-title text-red-800 mb-0">NVD 数据采集配置</h5>
+            </div>
             <div class="card-body">
-                <h5 class="card-title">CVSS评分分布</h5>
-                <canvas id="nvdChart" width="400" height="200"></canvas>
+                <p class="text-gray-700 mb-4">此模块用于配置NVD数据源的API访问参数和数据同步规则，确保数据准确性和及时性。</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-red-50 p-4 rounded-lg">
+                        <h6 class="font-medium text-red-800 mb-2">API访问配置</h6>
+                        <p class="text-sm text-gray-600 mb-2">配置NVD API的访问凭证、请求频率和重试策略。</p>
+                        <span class="badge bg-green-200 text-green-800">连接正常</span>
+                    </div>
+                    <div class="bg-red-50 p-4 rounded-lg">
+                        <h6 class="font-medium text-red-800 mb-2">数据同步设置</h6>
+                        <p class="text-sm text-gray-600 mb-2">设置数据同步周期、增量更新和缓存策略。</p>
+                        <span class="badge bg-red-200 text-red-800">每日全量更新</span>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
-</div>
-
-<div class="card mb-4">
-    <div class="card-body">
-        <h5 class="card-title">NVD 数据采集配置</h5>
-        <p>此页面将用于配置NVD数据源的API访问参数和数据同步规则。</p>
+    <div class="col-lg-4">
+        <div class="card border border-red-50 hover:border-red-200 transition-all h-full">
+            <div class="card-header bg-red-50 border-0">
+                <h5 class="card-title text-red-800 mb-0">漏洞类型分布</h5>
+            </div>
+            <div class="card-body">
+                <div class="space-y-3">
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="font-medium text-gray-700">远程代码执行</span>
+                            <span class="text-red-600">32%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-red-500 h-2.5 rounded-full" style="width: 32%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="font-medium text-gray-700">注入攻击</span>
+                            <span class="text-red-600">25%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-red-500 h-2.5 rounded-full" style="width: 25%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="font-medium text-gray-700">权限问题</span>
+                            <span class="text-red-600">20%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-red-500 h-2.5 rounded-full" style="width: 20%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="font-medium text-gray-700">信息泄露</span>
+                            <span class="text-red-600">15%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-red-500 h-2.5 rounded-full" style="width: 15%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="font-medium text-gray-700">其他类型</span>
+                            <span class="text-red-600">8%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-red-500 h-2.5 rounded-full" style="width: 8%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 {% endblock %}

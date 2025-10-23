@@ -3,53 +3,133 @@
 {% block title %}CVE 漏洞数据 - 网络安全数据平台{% endblock %}
 
 {% block content %}
-<div class="card mb-4 border-0">
-    <div class="card-body bg-gradient-to-r from-green-50 to-teal-50 border border-green-100">
-        <h2 class="card-title text-green-800">CVE 漏洞概览</h2>
-        <p class="card-text text-green-700">监控和管理通用漏洞披露(CVE)数据库中的漏洞信息。</p>
-    </div>
-</div>
 
-<div class="row">
+<div class="row gap-6">
     <div class="col-md-6">
-        <div class="card mb-4">
+        <div class="card h-full border border-green-50 hover:border-green-200 transition-all">
+            <div class="card-header bg-green-50 border-0">
+                <h5 class="card-title text-green-800 mb-0">最新漏洞</h5>
+            </div>
             <div class="card-body">
-                <h5 class="card-title">最新漏洞</h5>
                 <div class="list-group">
-                    <a href="#" class="list-group-item list-group-item-action">
-                        <div class="d-flex w-100 justify-content-between">
-                            <h6 class="mb-1">CVE-2023-45678</h6>
+                    <a href="#" class="list-group-item list-group-item-action border-l-4 border-l-red-500">
+                        <div class="d-flex w-100 justify-content-between items-center">
+                            <h6 class="mb-1 font-bold text-green-900">CVE-2023-45678</h6>
                             <span class="badge bg-red-100 text-red-800">严重</span>
                         </div>
-                        <p class="mb-1">远程代码执行漏洞</p>
-                        <small class="text-muted">发布日期：2023-05-14</small>
+                        <p class="mb-2 text-gray-700">远程代码执行漏洞</p>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-500">发布日期：2023-05-14</span>
+                            <span class="text-red-600 font-medium">CVSS: 10.0</span>
+                        </div>
                     </a>
-                    <a href="#" class="list-group-item list-group-item-action">
-                        <div class="d-flex w-100 justify-content-between">
-                            <h6 class="mb-1">CVE-2023-45679</h6>
+                    <a href="#" class="list-group-item list-group-item-action border-l-4 border-l-orange-500 mt-3">
+                        <div class="d-flex w-100 justify-content-between items-center">
+                            <h6 class="mb-1 font-bold text-green-900">CVE-2023-45679</h6>
                             <span class="badge bg-orange-100 text-orange-800">高危</span>
                         </div>
-                        <p class="mb-1">权限提升漏洞</p>
-                        <small class="text-muted">发布日期：2023-05-12</small>
+                        <p class="mb-2 text-gray-700">权限提升漏洞</p>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-500">发布日期：2023-05-12</span>
+                            <span class="text-orange-600 font-medium">CVSS: 8.5</span>
+                        </div>
                     </a>
+                    <a href="#" class="list-group-item list-group-item-action border-l-4 border-l-yellow-500 mt-3">
+                        <div class="d-flex w-100 justify-content-between items-center">
+                            <h6 class="mb-1 font-bold text-green-900">CVE-2023-45680</h6>
+                            <span class="badge bg-yellow-100 text-yellow-800">中危</span>
+                        </div>
+                        <p class="mb-2 text-gray-700">信息泄露漏洞</p>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-500">发布日期：2023-05-10</span>
+                            <span class="text-yellow-600 font-medium">CVSS: 6.2</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="card-footer bg-gray-50 border-0 p-3 text-center">
+                <a href="#" class="text-green-600 hover:text-green-800 text-sm font-medium">查看全部漏洞</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-full border border-green-50 hover:border-green-200 transition-all">
+            <div class="card-header bg-green-50 border-0">
+                <h5 class="card-title text-green-800 mb-0">漏洞严重性分布</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="cveChart" width="400" height="250"></canvas>
+            </div>
+            <div class="card-footer bg-gray-50 border-0 p-3">
+                <div class="flex justify-between items-center text-sm text-gray-600">
+                    <span>当前漏洞总数</span>
+                    <span class="text-green-600 font-medium">1,245 个</span>
                 </div>
             </div>
         </div>
     </div>
-    <div class="col-md-6">
-        <div class="card mb-4">
+</div>
+
+<div class="row gap-6 mt-6">
+    <div class="col-lg-8">
+        <div class="card border border-green-50 hover:border-green-200 transition-all">
+            <div class="card-header bg-green-50 border-0">
+                <h5 class="card-title text-green-800 mb-0">CVE 数据采集配置</h5>
+            </div>
             <div class="card-body">
-                <h5 class="card-title">漏洞严重性分布</h5>
-                <canvas id="cveChart" width="400" height="200"></canvas>
+                <p class="text-gray-700 mb-4">此模块用于配置CVE数据源的采集参数和过滤条件，确保及时获取最新漏洞信息。</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h6 class="font-medium text-green-800 mb-2">漏洞采集范围</h6>
+                        <p class="text-sm text-gray-600 mb-2">可配置需要监控的产品、厂商和漏洞类型。</p>
+                        <span class="badge bg-green-200 text-green-800">已配置 12 个产品</span>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h6 class="font-medium text-green-800 mb-2">自动通知规则</h6>
+                        <p class="text-sm text-gray-600 mb-2">针对高危漏洞设置自动告警和通知机制。</p>
+                        <span class="badge bg-green-200 text-green-800">已启用</span>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
-</div>
-
-<div class="card mb-4">
-    <div class="card-body">
-        <h5 class="card-title">CVE 数据采集配置</h5>
-        <p>此页面将用于配置CVE数据源的采集参数和过滤条件。</p>
+    <div class="col-lg-4">
+        <div class="card border border-green-50 hover:border-green-200 transition-all h-full">
+            <div class="card-header bg-green-50 border-0">
+                <h5 class="card-title text-green-800 mb-0">漏洞趋势</h5>
+            </div>
+            <div class="card-body">
+                <div class="space-y-3">
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="font-medium text-gray-700">本月新增</span>
+                            <span class="text-green-600">128</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-green-500 h-2.5 rounded-full" style="width: 32%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="font-medium text-gray-700">已修复漏洞</span>
+                            <span class="text-green-600">75%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-green-500 h-2.5 rounded-full" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="font-medium text-gray-700">零日漏洞</span>
+                            <span class="text-red-600">14</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-red-500 h-2.5 rounded-full" style="width: 8%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 {% endblock %}

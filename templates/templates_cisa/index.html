@@ -3,53 +3,124 @@
 {% block title %}CISA 数据 - 网络安全数据平台{% endblock %}
 
 {% block content %}
-<div class="card mb-4 border-0">
-    <div class="card-body bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-100">
-        <h2 class="card-title text-blue-800">CISA 数据概览</h2>
-        <p class="card-text text-blue-700">实时监控和分析CISA发布的网络安全公告、警报和建议。</p>
-    </div>
-</div>
 
-<div class="row">
+<div class="row gap-6">
     <div class="col-md-6">
-        <div class="card mb-4">
+        <div class="card h-full border border-blue-50 hover:border-blue-200 transition-all">
+            <div class="card-header bg-blue-50 border-0">
+                <h5 class="card-title text-blue-800 mb-0">最近安全公告</h5>
+            </div>
             <div class="card-body">
-                <h5 class="card-title">最近安全公告</h5>
                 <div class="list-group">
-                    <a href="#" class="list-group-item list-group-item-action">
-                        <div class="d-flex w-100 justify-content-between">
-                            <h6 class="mb-1">CISA-2023-A001</h6>
-                            <small class="text-muted">2023-05-15</small>
+                    <a href="#" class="list-group-item list-group-item-action border-l-4 border-l-blue-500">
+                        <div class="d-flex w-100 justify-content-between items-center">
+                            <h6 class="mb-1 font-bold text-blue-900">CISA-2023-A001</h6>
+                            <span class="badge bg-blue-100 text-blue-800">优先级：高</span>
                         </div>
-                        <p class="mb-1">关键系统漏洞公告</p>
-                        <span class="badge bg-blue-100 text-blue-800">优先级：高</span>
+                        <p class="mb-2 text-gray-700">关键系统漏洞公告</p>
+                        <small class="text-gray-500">发布日期：2023-05-15</small>
                     </a>
-                    <a href="#" class="list-group-item list-group-item-action">
-                        <div class="d-flex w-100 justify-content-between">
-                            <h6 class="mb-1">CISA-2023-A002</h6>
-                            <small class="text-muted">2023-05-10</small>
+                    <a href="#" class="list-group-item list-group-item-action border-l-4 border-l-blue-300 mt-3">
+                        <div class="d-flex w-100 justify-content-between items-center">
+                            <h6 class="mb-1 font-bold text-blue-900">CISA-2023-A002</h6>
+                            <span class="badge bg-blue-100 text-blue-800">优先级：中</span>
                         </div>
-                        <p class="mb-1">新型勒索软件警告</p>
-                        <span class="badge bg-blue-100 text-blue-800">优先级：中</span>
+                        <p class="mb-2 text-gray-700">新型勒索软件警告</p>
+                        <small class="text-gray-500">发布日期：2023-05-10</small>
                     </a>
+                    <a href="#" class="list-group-item list-group-item-action border-l-4 border-l-blue-200 mt-3">
+                        <div class="d-flex w-100 justify-content-between items-center">
+                            <h6 class="mb-1 font-bold text-blue-900">CISA-2023-A003</h6>
+                            <span class="badge bg-blue-100 text-blue-800">优先级：低</span>
+                        </div>
+                        <p class="mb-2 text-gray-700">安全最佳实践更新</p>
+                        <small class="text-gray-500">发布日期：2023-05-05</small>
+                    </a>
+                </div>
+            </div>
+            <div class="card-footer bg-gray-50 border-0 p-3 text-center">
+                <a href="#" class="text-blue-600 hover:text-blue-800 text-sm font-medium">查看全部公告</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-full border border-blue-50 hover:border-blue-200 transition-all">
+            <div class="card-header bg-blue-50 border-0">
+                <h5 class="card-title text-blue-800 mb-0">安全公告趋势</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="cisaChart" width="400" height="250"></canvas>
+            </div>
+            <div class="card-footer bg-gray-50 border-0 p-3">
+                <div class="flex justify-between items-center text-sm text-gray-600">
+                    <span>最近5个月数据统计</span>
+                    <span class="text-blue-600 font-medium">总计：76 条</span>
                 </div>
             </div>
         </div>
     </div>
-    <div class="col-md-6">
-        <div class="card mb-4">
+</div>
+
+<div class="row gap-6 mt-6">
+    <div class="col-lg-8">
+        <div class="card border border-blue-50 hover:border-blue-200 transition-all">
+            <div class="card-header bg-blue-50 border-0">
+                <h5 class="card-title text-blue-800 mb-0">CISA 数据采集配置</h5>
+            </div>
             <div class="card-body">
-                <h5 class="card-title">数据统计</h5>
-                <canvas id="cisaChart" width="400" height="200"></canvas>
+                <p class="text-gray-700 mb-4">此模块用于配置CISA数据源的采集参数和调度规则，确保及时获取最新安全信息。</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <h6 class="font-medium text-blue-800 mb-2">自动采集设置</h6>
+                        <p class="text-sm text-gray-600 mb-2">定时从CISA官方网站获取最新安全公告和警报。</p>
+                        <span class="badge bg-blue-200 text-blue-800">每6小时更新一次</span>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <h6 class="font-medium text-blue-800 mb-2">数据过滤规则</h6>
+                        <p class="text-sm text-gray-600 mb-2">根据关键词和优先级筛选相关安全信息。</p>
+                        <span class="badge bg-green-200 text-green-800">已启用</span>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
-</div>
-
-<div class="card mb-4">
-    <div class="card-body">
-        <h5 class="card-title">CISA 数据采集配置</h5>
-        <p>此页面将用于配置CISA数据源的采集参数和调度规则。</p>
+    <div class="col-lg-4">
+        <div class="card border border-blue-50 hover:border-blue-200 transition-all h-full">
+            <div class="card-header bg-blue-50 border-0">
+                <h5 class="card-title text-blue-800 mb-0">安全等级分布</h5>
+            </div>
+            <div class="card-body">
+                <div class="space-y-3">
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="font-medium text-gray-700">高危</span>
+                            <span class="text-gray-600">35%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-red-500 h-2.5 rounded-full" style="width: 35%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="font-medium text-gray-700">中危</span>
+                            <span class="text-gray-600">45%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-yellow-500 h-2.5 rounded-full" style="width: 45%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="font-medium text-gray-700">低危</span>
+                            <span class="text-gray-600">20%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-blue-500 h-2.5 rounded-full" style="width: 20%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 {% endblock %}

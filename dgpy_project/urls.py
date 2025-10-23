@@ -17,11 +17,13 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from django.views.generic import RedirectView
+import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('cisa/', include('cisa.urls')),
     path('cve/', include('cve.urls')),
     path('nvd/', include('nvd.urls')),
-    path('', RedirectView.as_view(url='/cisa/', permanent=False)),  # 默认重定向到CISA页面
+    path('home/', views.home_view, name='home'),  # 首页路由
+    path('', RedirectView.as_view(url='/home/', permanent=False)),  # 默认重定向到首页
 ]
