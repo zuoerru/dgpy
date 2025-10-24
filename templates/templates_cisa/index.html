@@ -3,122 +3,178 @@
 {% block title %}CISA 数据 - 网络安全数据平台{% endblock %}
 
 {% block content %}
-
-<div class="row gap-6">
-    <div class="col-md-6">
-        <div class="card h-full border border-blue-50 hover:border-blue-200 transition-all">
-            <div class="card-header bg-blue-50 border-0">
-                <h5 class="card-title text-blue-800 mb-0">最近安全公告</h5>
-            </div>
-            <div class="card-body">
-                <div class="list-group">
-                    <a href="#" class="list-group-item list-group-item-action border-l-4 border-l-blue-500">
-                        <div class="d-flex w-100 justify-content-between items-center">
-                            <h6 class="mb-1 font-bold text-blue-900">CISA-2023-A001</h6>
-                            <span class="badge bg-blue-100 text-blue-800">优先级：高</span>
-                        </div>
-                        <p class="mb-2 text-gray-700">关键系统漏洞公告</p>
-                        <small class="text-gray-500">发布日期：2023-05-15</small>
-                    </a>
-                    <a href="#" class="list-group-item list-group-item-action border-l-4 border-l-blue-300 mt-3">
-                        <div class="d-flex w-100 justify-content-between items-center">
-                            <h6 class="mb-1 font-bold text-blue-900">CISA-2023-A002</h6>
-                            <span class="badge bg-blue-100 text-blue-800">优先级：中</span>
-                        </div>
-                        <p class="mb-2 text-gray-700">新型勒索软件警告</p>
-                        <small class="text-gray-500">发布日期：2023-05-10</small>
-                    </a>
-                    <a href="#" class="list-group-item list-group-item-action border-l-4 border-l-blue-200 mt-3">
-                        <div class="d-flex w-100 justify-content-between items-center">
-                            <h6 class="mb-1 font-bold text-blue-900">CISA-2023-A003</h6>
-                            <span class="badge bg-blue-100 text-blue-800">优先级：低</span>
-                        </div>
-                        <p class="mb-2 text-gray-700">安全最佳实践更新</p>
-                        <small class="text-gray-500">发布日期：2023-05-05</small>
-                    </a>
-                </div>
-            </div>
-            <div class="card-footer bg-gray-50 border-0 p-3 text-center">
-                <a href="#" class="text-blue-600 hover:text-blue-800 text-sm font-medium">查看全部公告</a>
-            </div>
-        </div>
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h2 class="h3 font-bold text-dark">CISA 漏洞数据列表</h2>
+        <p class="text-muted">美国网络安全和基础设施安全局已知被利用漏洞目录</p>
     </div>
-    <div class="col-md-6">
-        <div class="card h-full border border-blue-50 hover:border-blue-200 transition-all">
-            <div class="card-header bg-blue-50 border-0">
-                <h5 class="card-title text-blue-800 mb-0">安全公告趋势</h5>
+    <div class="col-md-4 d-flex justify-content-end align-items-center gap-3">
+        <button id="manualUpdateBtn" class="btn btn-primary">
+            <i class="fas fa-sync-alt"></i> 手动更新
+        </button>
+        <button id="showLogsBtn" class="btn btn-secondary">
+            <i class="fas fa-history"></i> 更新日志
+        </button>
+    </div>
+</div>
+
+<div class="card border border-light rounded-lg shadow-sm">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover" id="cisaTable">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="text-start text-sm font-semibold text-dark">CVE ID</th>
+                        <th class="text-start text-sm font-semibold text-dark">供应商/项目</th>
+                        <th class="text-start text-sm font-semibold text-dark">产品</th>
+                        <th class="text-start text-sm font-semibold text-dark">漏洞名称</th>
+                        <th class="text-start text-sm font-semibold text-dark">添加日期</th>
+                        <th class="text-start text-sm font-semibold text-dark">截止日期</th>
+                        <th class="text-start text-sm font-semibold text-dark">勒索软件使用</th>
+                    </tr>
+                </thead>
+                <tbody id="cisaTableBody">
+                    {% for item in cisa_data %}
+                    <tr>
+                        <td class="text-sm text-primary font-medium">{{ item.cve_id|default:'-' }}</td>
+                        <td class="text-sm text-dark">{{ item.vendor_project|default:'-' }}</td>
+                        <td class="text-sm text-dark">{{ item.product|default:'-' }}</td>
+                        <td class="text-sm text-dark" title="{{ item.vulnerability_name }}">{{ item.vulnerability_name|truncatechars:50 }}</td>
+                        <td class="text-sm text-dark">{{ item.date_added|date:'Y-m-d'|default:'-' }}</td>
+                        <td class="text-sm text-dark">{{ item.due_date|date:'Y-m-d'|default:'-' }}</td>
+                        <td class="text-sm">
+                            {% if item.known_ransomware_campaign_use == 'Yes' %}
+                            <span class="badge bg-danger-subtle text-danger">是</span>
+                            {% else %}
+                            <span class="badge bg-success-subtle text-success">否</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center py-4 text-muted">暂无数据</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- 分页控件 -->
+        <div class="d-flex justify-content-between align-items-center mt-4">
+            <div class="d-flex align-items-center">
+                <span class="text-sm text-muted me-3">每页显示：</span>
+                <select id="pageSizeSelect" class="form-select form-select-sm w-24" onchange="changePageSize()">
+                    {% for size in page_sizes %}
+                    <option value="{{ size }}" {% if size == page_size %}selected{% endif %}>{{ size }}</option>
+                    {% endfor %}
+                </select>
             </div>
-            <div class="card-body">
-                <canvas id="cisaChart" width="400" height="250"></canvas>
-            </div>
-            <div class="card-footer bg-gray-50 border-0 p-3">
-                <div class="flex justify-between items-center text-sm text-gray-600">
-                    <span>最近5个月数据统计</span>
-                    <span class="text-blue-600 font-medium">总计：76 条</span>
-                </div>
+            
+            <nav aria-label="Page navigation">
+                <ul class="pagination pagination-sm">
+                    {% if cisa_data.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page=1&page_size={{ page_size }}" aria-label="First">
+                            <span aria-hidden="true">&laquo;&laquo;</span>
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ cisa_data.previous_page_number }}&page_size={{ page_size }}" aria-label="Previous">
+                            <span aria-hidden="true">&laquo;</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                    
+                    {% for num in cisa_data.paginator.page_range %}
+                    {% if num >= cisa_data.number|add:-2 and num <= cisa_data.number|add:2 %}
+                    <li class="page-item {% if num == cisa_data.number %}active{% endif %}">
+                        <a class="page-link" href="?page={{ num }}&page_size={{ page_size }}">{{ num }}</a>
+                    </li>
+                    {% endif %}
+                    {% endfor %}
+                    
+                    {% if cisa_data.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ cisa_data.next_page_number }}&page_size={{ page_size }}" aria-label="Next">
+                            <span aria-hidden="true">&raquo;</span>
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ cisa_data.paginator.num_pages }}&page_size={{ page_size }}" aria-label="Last">
+                            <span aria-hidden="true">&raquo;&raquo;</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </nav>
+            
+            <div class="text-sm text-muted">
+                第 {{ cisa_data.number }} / {{ cisa_data.paginator.num_pages }} 页，共 {{ cisa_data.paginator.count }} 条记录
             </div>
         </div>
     </div>
 </div>
 
-<div class="row gap-6 mt-6">
-    <div class="col-lg-8">
-        <div class="card border border-blue-50 hover:border-blue-200 transition-all">
-            <div class="card-header bg-blue-50 border-0">
-                <h5 class="card-title text-blue-800 mb-0">CISA 数据采集配置</h5>
+<!-- 手动更新模态框 -->
+<div class="modal fade" id="manualUpdateModal" tabindex="-1" aria-labelledby="manualUpdateModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="manualUpdateModalLabel">手动更新CISA数据</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="card-body">
-                <p class="text-gray-700 mb-4">此模块用于配置CISA数据源的采集参数和调度规则，确保及时获取最新安全信息。</p>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="bg-blue-50 p-4 rounded-lg">
-                        <h6 class="font-medium text-blue-800 mb-2">自动采集设置</h6>
-                        <p class="text-sm text-gray-600 mb-2">定时从CISA官方网站获取最新安全公告和警报。</p>
-                        <span class="badge bg-blue-200 text-blue-800">每6小时更新一次</span>
-                    </div>
-                    <div class="bg-blue-50 p-4 rounded-lg">
-                        <h6 class="font-medium text-blue-800 mb-2">数据过滤规则</h6>
-                        <p class="text-sm text-gray-600 mb-2">根据关键词和优先级筛选相关安全信息。</p>
-                        <span class="badge bg-green-200 text-green-800">已启用</span>
-                    </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label for="startDate" class="form-label">开始日期（可选）</label>
+                    <input type="date" class="form-control" id="startDate">
                 </div>
+                <div class="mb-3">
+                    <label for="endDate" class="form-label">结束日期（可选）</label>
+                    <input type="date" class="form-control" id="endDate">
+                </div>
+                <div id="updateStatus" class="mt-3 text-sm text-muted d-none">
+                    <div class="spinner-border spinner-border-sm" role="status">
+                        <span class="visually-hidden">更新中...</span>
+                    </div>
+                    <span id="updateMessage">正在更新数据，请稍候...</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                <button type="button" id="confirmUpdateBtn" class="btn btn-primary">确认更新</button>
             </div>
         </div>
     </div>
-    <div class="col-lg-4">
-        <div class="card border border-blue-50 hover:border-blue-200 transition-all h-full">
-            <div class="card-header bg-blue-50 border-0">
-                <h5 class="card-title text-blue-800 mb-0">安全等级分布</h5>
+</div>
+
+<!-- 更新日志模态框 -->
+<div class="modal fade" id="updateLogsModal" tabindex="-1" aria-labelledby="updateLogsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="updateLogsModalLabel">CISA更新日志</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="card-body">
-                <div class="space-y-3">
-                    <div>
-                        <div class="flex justify-between text-sm mb-1">
-                            <span class="font-medium text-gray-700">高危</span>
-                            <span class="text-gray-600">35%</span>
-                        </div>
-                        <div class="w-full bg-gray-200 rounded-full h-2.5">
-                            <div class="bg-red-500 h-2.5 rounded-full" style="width: 35%"></div>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="flex justify-between text-sm mb-1">
-                            <span class="font-medium text-gray-700">中危</span>
-                            <span class="text-gray-600">45%</span>
-                        </div>
-                        <div class="w-full bg-gray-200 rounded-full h-2.5">
-                            <div class="bg-yellow-500 h-2.5 rounded-full" style="width: 45%"></div>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="flex justify-between text-sm mb-1">
-                            <span class="font-medium text-gray-700">低危</span>
-                            <span class="text-gray-600">20%</span>
-                        </div>
-                        <div class="w-full bg-gray-200 rounded-full h-2.5">
-                            <div class="bg-blue-500 h-2.5 rounded-full" style="width: 20%"></div>
-                        </div>
-                    </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="text-start text-sm font-semibold text-dark">更新类型</th>
+                                <th class="text-start text-sm font-semibold text-dark">更新时间</th>
+                                <th class="text-start text-sm font-semibold text-dark">总记录数</th>
+                                <th class="text-start text-sm font-semibold text-dark">新增记录数</th>
+                                <th class="text-start text-sm font-semibold text-dark">状态</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logsTableBody">
+                            <!-- 日志数据将通过JavaScript动态加载 -->
+                        </tbody>
+                    </table>
                 </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
             </div>
         </div>
     </div>
@@ -127,30 +183,205 @@
 
 {% block extra_js %}
 <script>
-    // 示例图表 - 实际使用时可以替换为真实数据
+    // 自动刷新间隔（毫秒）
+    const AUTO_REFRESH_INTERVAL = 30000;
+    
+    // 页面加载完成后执行
     document.addEventListener('DOMContentLoaded', function() {
-        const ctx = document.getElementById('cisaChart').getContext('2d');
-        const chart = new Chart(ctx, {
-            type: 'line',
-            data: {
-                labels: ['1月', '2月', '3月', '4月', '5月'],
-                datasets: [{
-                    label: '安全公告数量',
-                    data: [12, 19, 8, 15, 22],
-                    borderColor: '#0d6efd',
-                    backgroundColor: 'rgba(13, 110, 253, 0.1)',
-                    tension: 0.3
-                }]
-            },
-            options: {
-                responsive: true,
-                scales: {
-                    y: {
-                        beginAtZero: true
+        // 初始化手动更新模态框
+        const manualUpdateBtn = document.getElementById('manualUpdateBtn');
+        const manualUpdateModal = new bootstrap.Modal(document.getElementById('manualUpdateModal'));
+        const confirmUpdateBtn = document.getElementById('confirmUpdateBtn');
+        const updateStatus = document.getElementById('updateStatus');
+        const updateMessage = document.getElementById('updateMessage');
+        
+        // 初始化更新日志模态框
+        const showLogsBtn = document.getElementById('showLogsBtn');
+        const updateLogsModal = new bootstrap.Modal(document.getElementById('updateLogsModal'));
+        
+        // 手动更新按钮点击事件
+        manualUpdateBtn.addEventListener('click', function() {
+            manualUpdateModal.show();
+        });
+        
+        // 确认更新按钮点击事件
+        confirmUpdateBtn.addEventListener('click', function() {
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            
+            // 显示更新状态
+            updateStatus.classList.remove('d-none');
+            updateMessage.textContent = '正在更新数据，请稍候...';
+            confirmUpdateBtn.disabled = true;
+            
+            // 发送请求
+            fetch('/cisa/manual-update/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken')
+                },
+                body: JSON.stringify({
+                    start_date: startDate,
+                    end_date: endDate
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    updateMessage.innerHTML = `更新成功！<br>
+                        总记录数: ${data.data.total_records}<br>
+                        新增记录数: ${data.data.new_records}<br>
+                        更新时间: ${data.data.update_time}`;
+                    updateStatus.classList.add('text-success');
+                    
+                    // 刷新数据
+                    refreshData();
+                    
+                    // 3秒后关闭模态框
+                    setTimeout(() => {
+                        manualUpdateModal.hide();
+                    }, 3000);
+                } else {
+                    updateMessage.textContent = data.message || '更新失败';
+                    updateStatus.classList.add('text-danger');
+                    confirmUpdateBtn.disabled = false;
+                }
+            })
+            .catch(error => {
+                updateMessage.textContent = '更新过程中发生错误';
+                updateStatus.classList.add('text-danger');
+                confirmUpdateBtn.disabled = false;
+                console.error('更新错误:', error);
+            });
+        });
+        
+        // 更新日志按钮点击事件
+        showLogsBtn.addEventListener('click', function() {
+            loadUpdateLogs();
+            updateLogsModal.show();
+        });
+        
+        // 自动刷新数据
+        setInterval(refreshData, AUTO_REFRESH_INTERVAL);
+    });
+    
+    // 刷新数据函数
+    function refreshData() {
+        const pageSize = document.getElementById('pageSizeSelect').value;
+        const currentPage = new URLSearchParams(window.location.search).get('page') || 1;
+        
+        fetch(`/cisa/get-data/?page=${currentPage}&page_size=${pageSize}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    updateTable(data.data.items);
+                }
+            })
+            .catch(error => {
+                console.error('自动刷新错误:', error);
+            });
+    }
+    
+    // 更新表格数据
+    function updateTable(items) {
+        const tableBody = document.getElementById('cisaTableBody');
+        tableBody.innerHTML = '';
+        
+        if (items.length === 0) {
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="7" class="text-center py-4 text-muted">暂无数据</td>
+                </tr>
+            `;
+            return;
+        }
+        
+        items.forEach(item => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td class="text-sm text-primary">${item.cve_id || '-'}</td>
+                <td class="text-sm text-dark">${item.vendor_project || '-'}</td>
+                <td class="text-sm text-dark">${item.product || '-'}</td>
+                <td class="text-sm text-dark" title="${item.vulnerability_name}">${item.vulnerability_name.length > 50 ? item.vulnerability_name.substring(0, 50) + '...' : item.vulnerability_name}</td>
+                <td class="text-sm text-dark">${item.date_added || '-'}</td>
+                <td class="text-sm text-dark">${item.due_date || '-'}</td>
+                <td class="text-sm">
+                    ${item.known_ransomware_campaign_use === 'Yes' ? 
+                        '<span class="badge bg-danger-subtle text-danger">是</span>' : 
+                        '<span class="badge bg-success-subtle text-success">否</span>'
                     }
+                </td>
+            `;
+            tableBody.appendChild(row);
+        });
+    }
+    
+    // 加载更新日志
+    function loadUpdateLogs() {
+        const logsTableBody = document.getElementById('logsTableBody');
+        logsTableBody.innerHTML = '<tr><td colspan="5" class="text-center py-4"><div class="spinner-border spinner-border-sm" role="status"><span class="visually-hidden">加载中...</span></div></td></tr>';
+        
+        fetch('/cisa/update-logs/')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    logsTableBody.innerHTML = '';
+                    
+                    if (data.data.length === 0) {
+                        logsTableBody.innerHTML = `
+                            <tr>
+                                <td colspan="5" class="text-center py-4 text-muted">暂无更新日志</td>
+                            </tr>
+                        `;
+                        return;
+                    }
+                    
+                    data.data.forEach(log => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td class="text-sm text-dark">${log.update_type}</td>
+                            <td class="text-sm text-dark">${log.update_time}</td>
+                            <td class="text-sm text-dark">${log.total_records}</td>
+                            <td class="text-sm text-dark">${log.new_records}</td>
+                            <td class="text-sm">
+                                <span class="badge ${log.status === '成功' ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger'}">${log.status}</span>
+                            </td>
+                        `;
+                        logsTableBody.appendChild(row);
+                    });
+                }
+            })
+            .catch(error => {
+                logsTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="text-center py-4 text-danger">加载日志失败</td>
+                    </tr>
+                `;
+                console.error('加载日志错误:', error);
+            });
+    }
+    
+    // 改变每页显示条数
+    function changePageSize() {
+        const pageSize = document.getElementById('pageSizeSelect').value;
+        window.location.href = `?page=1&page_size=${pageSize}`;
+    }
+    
+    // 获取CSRF Token
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
                 }
             }
-        });
-    });
+        }
+        return cookieValue;
+    }
 </script>
 {% endblock %}
